@@ -50,10 +50,10 @@ class PdfTemplateDocument extends TCPDF
         $reseth = true,
         $align = '',
         $autopadding = true
-    ) {
+    ): void {
         $html = preg_replace('/<hr\b[^>]*>/i', '<hr />', (string) $html) ?? (string) $html;
 
-        return parent::writeHTMLCell($w, $h, $x, $y, $html, $border, $ln, $fill, $reseth, $align, $autopadding);
+        parent::writeHTMLCell($w, $h, $x, $y, $html, $border, $ln, $fill, $reseth, $align, $autopadding);
     }
 
     /**

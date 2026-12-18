@@ -1,0 +1,69 @@
+it:
+  Clesson\Silverstripe\PdfTemplates\Common:
+    ID: 'ID'
+    CREATED: 'Creato il'
+    LAST_EDITED: 'Ultima modifica'
+
+  Clesson\Silverstripe\PdfTemplates\Constants\PdfPageType:
+    LEFT: 'Sinistra (foratura a sinistra)'
+    RIGHT: 'Destra (foratura a destra)'
+    COVER: 'Copertina'
+
+  Clesson\Silverstripe\PdfTemplates\Extensions\SiteConfigExtension:
+    TAB_PDF_TEMPLATES: 'Modelli PDF'
+    PDF_TEMPLATES: 'Modelli PDF'
+
+  Clesson\Silverstripe\PdfTemplates\Helpers\PdfSvgPreviewHelper:
+    MARGIN_TOP: 'A'
+    MARGIN_BOTTOM: 'B'
+    MARGIN_LEFT: 'S'
+    MARGIN_RIGHT: 'D'
+
+  Clesson\Silverstripe\PdfTemplates\Models\PdfTemplate:
+    SINGULARNAME: 'Modello PDF'
+    PLURALNAME: 'Modelli PDF'
+    NAME: 'Nome'
+    UKEY: 'Chiave univoca'
+    UKEY_DESCRIPTION: 'Generata automaticamente dal nome. Caratteri consentiti: lettere maiuscole (A–Z), cifre (0–9), trattini (-) e trattini bassi (_).'
+    UKEY_INVALID_CHARS: 'La chiave univoca può contenere solo lettere maiuscole (A–Z), cifre (0–9), trattini (-) e trattini bassi (_).'
+    UKEY_NOT_UNIQUE: 'La chiave univoca «{key}» è già in uso.'
+    REQUIRES_LEFT_PAGE: 'Il modello deve contenere almeno una pagina di tipo «{type}».'
+    DESCRIPTION: 'Descrizione'
+    PAGE_SIZE: 'Formato pagina (mm)'
+    PAGES: 'Pagine'
+
+  Clesson\Silverstripe\PdfTemplates\Forms\RectSizeField:
+    LABEL_WIDTH: 'Larghezza'
+    LABEL_HEIGHT: 'Altezza'
+    LABEL_PRESET: 'Selezione rapida'
+    CHOOSE_PRESET: 'Scegliere un formato predefinito'
+    INVALID_WIDTH: 'La larghezza deve essere maggiore di zero.'
+    INVALID_HEIGHT: 'L’altezza deve essere maggiore di zero.'
+
+  Clesson\Silverstripe\PdfTemplates\Forms\GridField\GridFieldTestPdfAction:
+    ACTION_TEST: 'PDF di prova'
+
+  Clesson\Silverstripe\PdfTemplates\Forms\RgbaField:
+    CHANNEL_R: 'R'
+    CHANNEL_G: 'G'
+    CHANNEL_B: 'B'
+    CHANNEL_A: 'A'
+
+  Clesson\Silverstripe\PdfTemplates\Models\PdfTemplatePage:
+    SINGULARNAME: 'Pagina'
+    PLURALNAME: 'Pagine'
+    TAB_APPEARANCE: 'Aspetto'
+    PAGE_TYPE: 'Tipo di pagina'
+    MARGIN_TOP: 'Margine superiore (mm)'
+    MARGIN_RIGHT: 'Margine destro (mm)'
+    MARGIN_BOTTOM: 'Margine inferiore (mm)'
+    MARGIN_LEFT: 'Margine sinistro (mm)'
+    FONT_SIZE: 'Dimensione del carattere (pt)'
+    FONT_COLOR: 'Colore del carattere (R, G, B, A)'
+    BACKGROUND_PDF: 'PDF di sfondo'
+    BACKGROUND_PDF_DESCRIPTION: 'File PDF facoltativo utilizzato come sfondo di questa pagina.'
+    PREVIEW_FILE: 'PDF di anteprima'
+    PDF_PREVIEW: 'Anteprima PDF'
+    PREVIEW_AFTER_SAVE: 'L’anteprima PDF è disponibile dopo il primo salvataggio.'
+    SORT: 'Ordinamento'
+

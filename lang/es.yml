@@ -1,0 +1,69 @@
+es:
+  Clesson\Silverstripe\PdfTemplates\Common:
+    ID: 'ID'
+    CREATED: 'Creado el'
+    LAST_EDITED: 'Última modificación'
+
+  Clesson\Silverstripe\PdfTemplates\Constants\PdfPageType:
+    LEFT: 'Izquierda (perforación a la izquierda)'
+    RIGHT: 'Derecha (perforación a la derecha)'
+    COVER: 'Portada'
+
+  Clesson\Silverstripe\PdfTemplates\Extensions\SiteConfigExtension:
+    TAB_PDF_TEMPLATES: 'Plantillas PDF'
+    PDF_TEMPLATES: 'Plantillas PDF'
+
+  Clesson\Silverstripe\PdfTemplates\Helpers\PdfSvgPreviewHelper:
+    MARGIN_TOP: 'Sup.'
+    MARGIN_BOTTOM: 'Inf.'
+    MARGIN_LEFT: 'Izq.'
+    MARGIN_RIGHT: 'Der.'
+
+  Clesson\Silverstripe\PdfTemplates\Models\PdfTemplate:
+    SINGULARNAME: 'Plantilla PDF'
+    PLURALNAME: 'Plantillas PDF'
+    NAME: 'Nombre'
+    UKEY: 'Clave única'
+    UKEY_DESCRIPTION: 'Se genera automáticamente a partir del nombre. Caracteres permitidos: letras mayúsculas (A–Z), cifras (0–9), guiones (-) y guiones bajos (_).'
+    UKEY_INVALID_CHARS: 'La clave única solo puede contener letras mayúsculas (A–Z), cifras (0–9), guiones (-) y guiones bajos (_).'
+    UKEY_NOT_UNIQUE: 'La clave única «{key}» ya está en uso.'
+    REQUIRES_LEFT_PAGE: 'La plantilla debe contener al menos una página del tipo «{type}».'
+    DESCRIPTION: 'Descripción'
+    PAGE_SIZE: 'Tamaño de página (mm)'
+    PAGES: 'Páginas'
+
+  Clesson\Silverstripe\PdfTemplates\Forms\RectSizeField:
+    LABEL_WIDTH: 'Anchura'
+    LABEL_HEIGHT: 'Altura'
+    LABEL_PRESET: 'Selección rápida'
+    CHOOSE_PRESET: 'Elegir un tamaño predefinido'
+    INVALID_WIDTH: 'La anchura debe ser mayor que cero.'
+    INVALID_HEIGHT: 'La altura debe ser mayor que cero.'
+
+  Clesson\Silverstripe\PdfTemplates\Forms\GridField\GridFieldTestPdfAction:
+    ACTION_TEST: 'PDF de prueba'
+
+  Clesson\Silverstripe\PdfTemplates\Forms\RgbaField:
+    CHANNEL_R: 'R'
+    CHANNEL_G: 'G'
+    CHANNEL_B: 'B'
+    CHANNEL_A: 'A'
+
+  Clesson\Silverstripe\PdfTemplates\Models\PdfTemplatePage:
+    SINGULARNAME: 'Página'
+    PLURALNAME: 'Páginas'
+    TAB_APPEARANCE: 'Apariencia'
+    PAGE_TYPE: 'Tipo de página'
+    MARGIN_TOP: 'Margen superior (mm)'
+    MARGIN_RIGHT: 'Margen derecho (mm)'
+    MARGIN_BOTTOM: 'Margen inferior (mm)'
+    MARGIN_LEFT: 'Margen izquierdo (mm)'
+    FONT_SIZE: 'Tamaño de fuente (pt)'
+    FONT_COLOR: 'Color de fuente (R, G, B, A)'
+    BACKGROUND_PDF: 'PDF de fondo'
+    BACKGROUND_PDF_DESCRIPTION: 'Archivo PDF opcional que se utiliza como fondo de esta página.'
+    PREVIEW_FILE: 'PDF de vista previa'
+    PDF_PREVIEW: 'Vista previa del PDF'
+    PREVIEW_AFTER_SAVE: 'La vista previa del PDF estará disponible después de guardar por primera vez.'
+    SORT: 'Orden'
+

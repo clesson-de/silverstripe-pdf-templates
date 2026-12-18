@@ -1,0 +1,69 @@
+nl:
+  Clesson\Silverstripe\PdfTemplates\Common:
+    ID: 'ID'
+    CREATED: 'Aangemaakt'
+    LAST_EDITED: 'Laatst bewerkt'
+
+  Clesson\Silverstripe\PdfTemplates\Constants\PdfPageType:
+    LEFT: 'Links (perforatie links)'
+    RIGHT: 'Rechts (perforatie rechts)'
+    COVER: 'Voorblad'
+
+  Clesson\Silverstripe\PdfTemplates\Extensions\SiteConfigExtension:
+    TAB_PDF_TEMPLATES: 'PDF-sjablonen'
+    PDF_TEMPLATES: 'PDF-sjablonen'
+
+  Clesson\Silverstripe\PdfTemplates\Helpers\PdfSvgPreviewHelper:
+    MARGIN_TOP: 'B'
+    MARGIN_BOTTOM: 'O'
+    MARGIN_LEFT: 'L'
+    MARGIN_RIGHT: 'R'
+
+  Clesson\Silverstripe\PdfTemplates\Models\PdfTemplate:
+    SINGULARNAME: 'PDF-sjabloon'
+    PLURALNAME: 'PDF-sjablonen'
+    NAME: 'Naam'
+    UKEY: 'Unieke sleutel'
+    UKEY_DESCRIPTION: 'Wordt automatisch gegenereerd op basis van de naam. Toegestane tekens: hoofdletters (A–Z), cijfers (0–9), koppeltekens (-) en onderstrepingstekens (_).'
+    UKEY_INVALID_CHARS: 'De unieke sleutel mag alleen hoofdletters (A–Z), cijfers (0–9), koppeltekens (-) en onderstrepingstekens (_) bevatten.'
+    UKEY_NOT_UNIQUE: 'De unieke sleutel "{key}" is al in gebruik.'
+    REQUIRES_LEFT_PAGE: 'Het sjabloon moet minimaal één pagina van het type "{type}" bevatten.'
+    DESCRIPTION: 'Beschrijving'
+    PAGE_SIZE: 'Paginaformaat (mm)'
+    PAGES: 'Pagina''s'
+
+  Clesson\Silverstripe\PdfTemplates\Forms\RectSizeField:
+    LABEL_WIDTH: 'Breedte'
+    LABEL_HEIGHT: 'Hoogte'
+    LABEL_PRESET: 'Snelkeuze'
+    CHOOSE_PRESET: 'Standaardformaat kiezen'
+    INVALID_WIDTH: 'De breedte moet groter zijn dan nul.'
+    INVALID_HEIGHT: 'De hoogte moet groter zijn dan nul.'
+
+  Clesson\Silverstripe\PdfTemplates\Forms\GridField\GridFieldTestPdfAction:
+    ACTION_TEST: 'Test-PDF'
+
+  Clesson\Silverstripe\PdfTemplates\Forms\RgbaField:
+    CHANNEL_R: 'R'
+    CHANNEL_G: 'G'
+    CHANNEL_B: 'B'
+    CHANNEL_A: 'A'
+
+  Clesson\Silverstripe\PdfTemplates\Models\PdfTemplatePage:
+    SINGULARNAME: 'Pagina'
+    PLURALNAME: 'Pagina''s'
+    TAB_APPEARANCE: 'Weergave'
+    PAGE_TYPE: 'Paginatype'
+    MARGIN_TOP: 'Marge boven (mm)'
+    MARGIN_RIGHT: 'Marge rechts (mm)'
+    MARGIN_BOTTOM: 'Marge onder (mm)'
+    MARGIN_LEFT: 'Marge links (mm)'
+    FONT_SIZE: 'Lettergrootte (pt)'
+    FONT_COLOR: 'Tekstkleur (R, G, B, A)'
+    BACKGROUND_PDF: 'Achtergrond-PDF'
+    BACKGROUND_PDF_DESCRIPTION: 'Optioneel PDF-bestand dat als achtergrondlaag voor deze pagina wordt gebruikt.'
+    PREVIEW_FILE: 'Voorbeeld-PDF'
+    PDF_PREVIEW: 'PDF-voorbeeld'
+    PREVIEW_AFTER_SAVE: 'Het PDF-voorbeeld is beschikbaar nadat u voor het eerst hebt opgeslagen.'
+    SORT: 'Sorteervolgorde'
+

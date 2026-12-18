@@ -54,25 +54,25 @@ class GridFieldConfig_PdfTemplatePagesInPdfTemplate extends GridFieldConfig
                 },
             ],
             'MarginLeft' => [
-                'title'    => _t(PdfTemplatePage::class . '.MARGIN_LEFT', 'Left (mm)'),
+                'title'    => _t(PdfTemplatePage::class . '.MARGIN_LEFT', 'Margin left (mm)'),
                 'callback' => function ($record, $column, $grid) {
                     return DBField::create_field('Decimal', $record->MarginLeft);
                 },
             ],
             'MarginTop' => [
-                'title'    => _t(PdfTemplatePage::class . '.MARGIN_TOP', 'Top (mm)'),
+                'title'    => _t(PdfTemplatePage::class . '.MARGIN_TOP', 'Margin top (mm)'),
                 'callback' => function ($record, $column, $grid) {
                     return DBField::create_field('Decimal', $record->MarginTop);
                 },
             ],
             'MarginRight' => [
-                'title'    => _t(PdfTemplatePage::class . '.MARGIN_RIGHT', 'Right (mm)'),
+                'title'    => _t(PdfTemplatePage::class . '.MARGIN_RIGHT', 'Margin right (mm)'),
                 'callback' => function ($record, $column, $grid) {
                     return DBField::create_field('Decimal', $record->MarginRight);
                 },
             ],
             'MarginBottom' => [
-                'title'    => _t(PdfTemplatePage::class . '.MARGIN_BOTTOM', 'Bottom (mm)'),
+                'title'    => _t(PdfTemplatePage::class . '.MARGIN_BOTTOM', 'Margin bottom (mm)'),
                 'callback' => function ($record, $column, $grid) {
                     return DBField::create_field('Decimal', $record->MarginBottom);
                 },

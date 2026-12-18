@@ -17,6 +17,7 @@ use SilverStripe\Forms\TextareaField;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\HasManyList;
+use SilverStripe\Security\Member;
 
 /**
  * Represents a PDF template with page size settings and a collection of pages.
@@ -102,7 +103,7 @@ class PdfTemplate extends DataObject
     }
 
     /**
-     * Auto-generates the Ukey from Name when empty, and creates default pages on first write.
+     * Auto-generates the Ukey from Name when empty, also for writes that skip the validation.
      *
      * @return void
      */
@@ -110,8 +111,18 @@ class PdfTemplate extends DataObject
     {
         parent::onBeforeWrite();
 
+        $this->generateMissingUkey();
+    }
+
+    /**
+     * Fills an empty Ukey with a unique key derived from the Name.
+     *
+     * @return void
+     */
+    private function generateMissingUkey(): void
+    {
         if (!$this->Ukey && $this->Name) {
-            $this->Ukey = UkeyHelper::generate($this->Name, static::class);
+            $this->Ukey = UkeyHelper::generate((string) $this->Name, static::class, (int) $this->ID);
         }
     }
 
@@ -184,10 +195,15 @@ class PdfTemplate extends DataObject
     }
 
     /**
-     * @inheritdoc
+     * Checks the required fields and the unique key.
+     *
+     * A missing key is generated here, because write() validates before it calls onBeforeWrite().
+     *
+     * @return ValidationResult
      */
     public function validate(): ValidationResult
     {
+        $this->generateMissingUkey();
         $result = parent::validate();
 
         if (!$this->Name) {
@@ -296,5 +312,48 @@ class PdfTemplate extends DataObject
         return $fields;
     }
 
-}
+    /**
+     * Only administrators may view PDF templates by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canView($member = null): bool
+    {
+        return parent::canView($member);
+    }
 
+    /**
+     * Only administrators may edit PDF templates by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canEdit($member = null): bool
+    {
+        return parent::canEdit($member);
+    }
+
+    /**
+     * Only administrators may create PDF templates by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @param array $context
+     * @return bool
+     */
+    public function canCreate($member = null, $context = []): bool
+    {
+        return parent::canCreate($member, $context);
+    }
+
+    /**
+     * Only administrators may delete PDF templates by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canDelete($member = null): bool
+    {
+        return parent::canDelete($member);
+    }
+}

@@ -18,6 +18,7 @@ use SilverStripe\Forms\NumericField;
 use SilverStripe\Forms\TabSet;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\DB;
+use SilverStripe\Security\Member;
 
 /**
  * Represents a single page within a PDF template.
@@ -320,5 +321,48 @@ class PdfTemplatePage extends DataObject
         }
     }
 
-}
+    /**
+     * Only administrators may view pages of a PDF template by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canView($member = null): bool
+    {
+        return parent::canView($member);
+    }
 
+    /**
+     * Only administrators may edit pages of a PDF template by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canEdit($member = null): bool
+    {
+        return parent::canEdit($member);
+    }
+
+    /**
+     * Only administrators may create pages of a PDF template by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @param array $context
+     * @return bool
+     */
+    public function canCreate($member = null, $context = []): bool
+    {
+        return parent::canCreate($member, $context);
+    }
+
+    /**
+     * Only administrators may delete pages of a PDF template by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canDelete($member = null): bool
+    {
+        return parent::canDelete($member);
+    }
+}

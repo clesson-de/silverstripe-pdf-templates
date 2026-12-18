@@ -15,18 +15,13 @@ use Symfony\Component\Console\Input\InputInterface;
 /**
  * Generates preview PDFs for all PdfTemplatePage records.
  *
- * URL: /dev/tasks/PdfTemplatePreviewTask
+ * URL: /dev/tasks/Clesson-Silverstripe-PdfTemplates-Tasks-PdfTemplatePreviewTask
  *
  * @package Clesson\Silverstripe\PdfTemplates
  * @subpackage Tasks
  */
 class PdfTemplatePreviewTask extends BuildTask
 {
-    /**
-     * @inheritdoc
-     */
-    private static string $segment = 'PdfTemplatePreviewTask';
-
     /**
      * @inheritdoc
      */

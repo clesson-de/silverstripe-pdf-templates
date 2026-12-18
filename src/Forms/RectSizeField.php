@@ -79,13 +79,13 @@ class RectSizeField extends FormField
     {
         $name = $this->getName();
 
-        $this->fieldWidth = NumericField::create($name . '[Width]', _t(__CLASS__ . '.LABEL_WIDTH', 'Width (mm)'))
+        $this->fieldWidth = NumericField::create($name . '[Width]', _t(__CLASS__ . '.LABEL_WIDTH', 'Width'))
             ->setScale(2)
             ->setAttribute('min', 0)
             ->setAttribute('step', 0.1)
             ->setAttribute('placeholder', 'e.g. 210');
 
-        $this->fieldHeight = NumericField::create($name . '[Height]', _t(__CLASS__ . '.LABEL_HEIGHT', 'Height (mm)'))
+        $this->fieldHeight = NumericField::create($name . '[Height]', _t(__CLASS__ . '.LABEL_HEIGHT', 'Height'))
             ->setScale(2)
             ->setAttribute('min', 0)
             ->setAttribute('step', 0.1)

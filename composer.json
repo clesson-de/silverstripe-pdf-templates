@@ -29,21 +29,33 @@
         "silverstripe/framework": "^6",
         "silverstripe/assets": "^3",
         "silverstripe/asset-admin": "^3",
+        "silverstripe/siteconfig": "^6",
+        "silverstripe/versioned": "^3",
         "tecnickcom/tcpdf": "^7",
-        "symbiote/silverstripe-gridfieldextensions": "^4 | ^5"
+        "symbiote/silverstripe-gridfieldextensions": "^4 | ^5",
+        "psr/log": "^3",
+        "symfony/console": "^7"
     },
     "require-dev": {
-        "clesson-de/silverstripe-codeguard": "^0.0.3"
+        "clesson-de/silverstripe-codeguard": "^0.0.3",
+        "phpunit/phpunit": "^11",
+        "silverstripe/sqlite3": "^4"
     },
     "autoload": {
         "psr-4": {
             "Clesson\\Silverstripe\\PdfTemplates\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Clesson\\Silverstripe\\PdfTemplates\\Tests\\": "tests/"
+        }
+    },
     "config": {
         "allow-plugins": {
             "composer/installers": true,
-            "silverstripe/vendor-plugin": true
+            "silverstripe/vendor-plugin": true,
+            "silverstripe/recipe-plugin": true
         }
     }
 }

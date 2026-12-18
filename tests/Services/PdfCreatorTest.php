@@ -89,6 +89,17 @@ class PdfCreatorTest extends SapphireTest
         }
     }
 
+    /** The key is generated from the name before the validation asks for it. */
+    public function testMissingKeyIsGeneratedFromName(): void
+    {
+        foreach (['MY_INVOICE_TEMPLATE', 'MY_INVOICE_TEMPLATE_2'] as $expected) {
+            $template = PdfTemplate::create(['Name' => 'My Invoice Template']);
+            $template->write();
+
+            self::assertSame($expected, $template->Ukey);
+        }
+    }
+
     private function template(?File $background): PdfTemplate
     {
         $template = PdfTemplate::create(['Name' => 'Test', 'Ukey' => 'PDF-CREATOR-TEST']);
