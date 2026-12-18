@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Clesson\Silverstripe\PdfTemplates\Services;
 
 use Clesson\Silverstripe\PdfTemplates\Constants\PdfPageType;
+use Clesson\Silverstripe\PdfTemplates\Helpers\PdfTemplateDocument;
 use Clesson\Silverstripe\PdfTemplates\Models\PdfTemplate;
 use Clesson\Silverstripe\PdfTemplates\Models\PdfTemplatePage;
 use TCPDF;
@@ -141,7 +142,8 @@ class PdfCreator
         $pageW = $pageSize && $pageSize->exists() ? $pageSize->getWidth() : 210.0;
         $pageH = $pageSize && $pageSize->exists() ? $pageSize->getHeight() : 297.0;
 
-        $pdf = new TCPDF('P', 'mm', [$pageW, $pageH], true, 'UTF-8', false);
+        $pdf = new PdfTemplateDocument('P', 'mm', [$pageW, $pageH], true, 'UTF-8', false);
+        $this->registerFonts($pdf);
         $pdf->SetCreator('Silverstripe PDF Templates');
         $pdf->SetAuthor('');
         $pdf->SetTitle($this->template->Name);
@@ -208,7 +210,28 @@ class PdfCreator
             }
         }
 
-        $pdf->Output($filePath, 'F');
+        // TCPDF only writes to a fixed list of directories, so the file is written here.
+        if (file_put_contents($filePath, $pdf->Output('', 'S')) === false) {
+            throw new \RuntimeException('The PDF could not be written to "' . $filePath . '".');
+        }
+    }
+
+    /**
+     * Registers the fonts used by the content. Every registered font becomes part of the file,
+     * so the other bundled fonts are left out.
+     *
+     * @param PdfTemplateDocument $pdf
+     * @return void
+     */
+    protected function registerFonts(PdfTemplateDocument $pdf): void
+    {
+        $content = implode(' ', $this->contentBlocks);
+        $families = array_filter(
+            ['times', 'courier', 'dejavusans'],
+            static fn(string $family): bool => stripos($content, $family) !== false
+        );
+
+        $pdf->registerBundledFonts('helvetica', ...$families);
     }
 
     /**
@@ -255,46 +278,17 @@ class PdfCreator
     /**
      * Applies the background PDF as the first layer of the current TCPDF page.
      *
-     * Reads the background PDF from the Silverstripe Asset Store via
-     * getString(), writes it to a temp file and imports it via TCPDF.
-     *
-     * @param TCPDF           $pdf
-     * @param PdfTemplatePage $page
+     * @param PdfTemplateDocument $pdf
+     * @param PdfTemplatePage     $page
      * @return void
      */
-    protected function applyBackground(TCPDF $pdf, PdfTemplatePage $page): void
+    protected function applyBackground(PdfTemplateDocument $pdf, PdfTemplatePage $page): void
     {
-        $bg = $page->BackgroundPdf();
+        $pageSize = $this->template->dbObject('PageSize');
+        $width = $pageSize && $pageSize->exists() ? $pageSize->getWidth() : 210.0;
+        $height = $pageSize && $pageSize->exists() ? $pageSize->getHeight() : 297.0;
 
-        if (!$bg || !$bg->exists()) {
-            return;
-        }
-
-        $content = $bg->getString();
-
-        if (!$content) {
-            return;
-        }
-
-        $tmpBg = tempnam(sys_get_temp_dir(), 'bg_pdf_');
-
-        if ($tmpBg === false) {
-            return;
-        }
-
-        file_put_contents($tmpBg, $content);
-
-        try {
-            $pageSize = $this->template->dbObject('PageSize');
-            $width = $pageSize && $pageSize->exists() ? $pageSize->getWidth() : 210.0;
-            $height = $pageSize && $pageSize->exists() ? $pageSize->getHeight() : 297.0;
-
-            $pdf->Image($tmpBg, 0, 0, $width, $height, 'PDF', '', 'N', false, 300, '', false, false, 0);
-        } catch (\Exception) {
-            // Silently ignore background PDF errors
-        } finally {
-            @unlink($tmpBg);
-        }
+        $pdf->placeBackground($page->BackgroundPdf(), $width, $height);
     }
 
     /**

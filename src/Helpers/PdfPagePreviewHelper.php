@@ -42,7 +42,7 @@ class PdfPagePreviewHelper
         $pdf = self::initPdf($pageW, $pageH);
         $pdf->AddPage('P', [$pageW, $pageH]);
 
-        self::applyBackground($pdf, $page, $pageW, $pageH);
+        $pdf->placeBackground($page->BackgroundPdf(), $pageW, $pageH);
         self::drawDashedMargins($pdf, $page, $pageW, $pageH);
 
         return self::saveToAsset($pdf, $page);
@@ -77,60 +77,17 @@ class PdfPagePreviewHelper
      *
      * @param float $pageW
      * @param float $pageH
-     * @return TCPDF
+     * @return PdfTemplateDocument
      */
-    private static function initPdf(float $pageW, float $pageH): TCPDF
+    private static function initPdf(float $pageW, float $pageH): PdfTemplateDocument
     {
-        $pdf = new TCPDF('P', 'mm', [$pageW, $pageH], true, 'UTF-8', false);
+        $pdf = new PdfTemplateDocument('P', 'mm', [$pageW, $pageH], true, 'UTF-8', false);
         $pdf->SetCreator('PdfTemplatePage Preview');
         $pdf->SetAutoPageBreak(false);
         $pdf->setPrintHeader(false);
         $pdf->setPrintFooter(false);
 
         return $pdf;
-    }
-
-    /**
-     * Applies the background PDF layer to the current page.
-     *
-     * Reads the background PDF from the Silverstripe Asset Store via
-     * getString(), writes it to a temp file and imports it via TCPDF.
-     *
-     * @param TCPDF           $pdf
-     * @param PdfTemplatePage $page
-     * @param float           $pageW
-     * @param float           $pageH
-     * @return void
-     */
-    private static function applyBackground(TCPDF $pdf, PdfTemplatePage $page, float $pageW, float $pageH): void
-    {
-        $bg = $page->BackgroundPdf();
-
-        if (!$bg || !$bg->exists()) {
-            return;
-        }
-
-        $content = $bg->getString();
-
-        if (!$content) {
-            return;
-        }
-
-        $tmpBg = tempnam(sys_get_temp_dir(), 'bg_pdf_');
-
-        if ($tmpBg === false) {
-            return;
-        }
-
-        file_put_contents($tmpBg, $content);
-
-        try {
-            $pdf->Image($tmpBg, 0, 0, $pageW, $pageH, 'PDF', '', 'N', false, 300, '', false, false, 0);
-        } catch (\Exception) {
-            // Silently ignore background PDF errors
-        } finally {
-            @unlink($tmpBg);
-        }
     }
 
     /**
@@ -154,7 +111,7 @@ class PdfPagePreviewHelper
             'width' => 0.3,
             'cap'   => 'butt',
             'join'  => 'miter',
-            'dash'  => '3,2',
+            'dash'  => '1,0.7',
             'color' => [150, 150, 150],
         ];
 

@@ -24,12 +24,12 @@
         "source": "https://github.com/clesson-de/silverstripe-pdf-templates"
     },
     "require": {
-        "php": "^8.1",
+        "php": "^8.3",
         "ext-iconv": "*",
         "silverstripe/framework": "^6",
         "silverstripe/assets": "^3",
         "silverstripe/asset-admin": "^3",
-        "tecnickcom/tcpdf": "^6",
+        "tecnickcom/tcpdf": "^7",
         "symbiote/silverstripe-gridfieldextensions": "^4 | ^5"
     },
     "require-dev": {

@@ -8,7 +8,10 @@ This module lets editors define reusable PDF page layouts in the SiteConfig.
 Each template specifies page dimensions (width × height in mm) and a set of
 pages with individual margin, background and font-colour settings.
 
-PDFs are generated server-side via **TCPDF** — no external service required.
+PDFs are generated server-side via **TCPDF** — no external service required. The fonts
+`helvetica`, `times`, `courier` and `dejavusans` (Unicode) ship with the module.
+Images from other servers are not loaded unless the website allows the host with the constant
+`K_ALLOWED_HOSTS`.
 Content blocks accept plain text or **HTML** (h1–h6, p, b, i, ul, table, …).
 
 ### Features
@@ -27,7 +30,7 @@ Content blocks accept plain text or **HTML** (h1–h6, p, b, i, ul, table, …).
 
 ### Requirements
 
-- PHP 8.1 or newer
+- PHP 8.3 or newer
 - SilverStripe 6 (CMS 6.1; framework `^6`)
 - PHP `iconv` extension
 
