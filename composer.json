@@ -1,9 +1,17 @@
 {
     "name": "clesson-de/silverstripe-pdf-templates",
-    "description": "PDF template management for Silverstripe CMS. Define page layouts with margins, backgrounds and font colours, then generate PDFs via FPDF.",
+    "description": "PDF template management for Silverstripe CMS: define page layouts with margins, backgrounds and font colours, then generate PDFs with TCPDF.",
     "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "cms",
+        "pdf",
+        "tcpdf",
+        "pdf-templates",
+        "page-layout"
+    ],
+    "homepage": "https://github.com/clesson-de/silverstripe-pdf-templates",
     "license": "BSD-3-Clause",
-    "keywords": ["silverstripe", "pdf", "fpdf", "templates"],
     "authors": [
         {
             "name": "Kai Feldmaier",
@@ -11,6 +19,10 @@
             "homepage": "https://clesson.de"
         }
     ],
+    "support": {
+        "issues": "https://github.com/clesson-de/silverstripe-pdf-templates/issues",
+        "source": "https://github.com/clesson-de/silverstripe-pdf-templates"
+    },
     "require": {
         "php": "^8.1",
         "ext-iconv": "*",
@@ -20,13 +32,13 @@
         "tecnickcom/tcpdf": "^6",
         "symbiote/silverstripe-gridfieldextensions": "^4 | ^5"
     },
+    "require-dev": {
+        "clesson-de/silverstripe-codeguard": "^0.0.3"
+    },
     "autoload": {
         "psr-4": {
             "Clesson\\Silverstripe\\PdfTemplates\\": "src/"
         }
-    },
-    "require-dev": {
-        "clesson-de/silverstripe-codeguard": "^0.0.3"
     },
     "config": {
         "allow-plugins": {
