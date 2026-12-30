@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Clesson\Silverstripe\PdfTemplates\Tests\Services;
 
+use Clesson\Silverstripe\PdfTemplates\Constants\PdfPageType;
 use Clesson\Silverstripe\PdfTemplates\Helpers\PdfTemplateDocument;
 use Clesson\Silverstripe\PdfTemplates\Models\PdfTemplate;
+use Clesson\Silverstripe\PdfTemplates\Models\PdfTemplatePage;
 use Clesson\Silverstripe\PdfTemplates\Services\PdfCreator;
 use InvalidArgumentException;
 use Psr\Log\LoggerInterface;
@@ -156,6 +158,21 @@ class PdfCreatorTest extends SapphireTest
             self::assertStringContainsString('Page ' . ($index + 1) . ' of 3', $page);
             self::assertStringContainsString('Agreement', $page);
         }
+    }
+
+    /** The cover comes first, has no page number and takes no content. */
+    public function testCoverComesFirst(): void
+    {
+        $template = $this->template(null);
+        $template->Pages()->add(PdfTemplatePage::create(['PageType' => PdfPageType::COVER]));
+        $creator = PdfCreator::create($template)->setPageNumbers(true)->addFlowingContent('<p>Text</p>');
+        i18n::with_locale('en_US', fn() => $creator->save($this->path));
+
+        [$cover, $page] = $this->pages();
+        self::assertStringNotContainsString('(Text)', $cover);
+        self::assertStringNotContainsString('Page 1', $cover);
+        self::assertStringContainsString('(Text)', $page);
+        self::assertStringContainsString('Page 2 of 2', $page);
     }
 
     /** Inter is embedded, so the text looks the same everywhere. */

@@ -304,9 +304,9 @@ class PdfCreator
      */
     private function renderCover(PdfTemplateDocument $pdf): void
     {
-        $cover = $this->findPage(PdfPageType::COVER);
-        if ($cover) {
-            $this->startPage($pdf, $cover);
+        $first = array_values($this->buildPageSequence())[0] ?? null;
+        if ($first?->PageType === PdfPageType::COVER) {
+            $this->startPage($pdf, $first);
         }
     }
 
@@ -464,6 +464,47 @@ class PdfCreator
     }
 
     /**
+     * Builds the sequence of pages in rendering order:
+     * COVER (optional, once) → LEFT, RIGHT, LEFT, RIGHT, … (one per content block).
+     *
+     * @return PdfTemplatePage[]
+     */
+    protected function buildPageSequence(): array
+    {
+        $allPages = $this->template->Pages()->sort('Sort ASC');
+
+        /** @var PdfTemplatePage|null $cover */
+        $cover = null;
+        /** @var PdfTemplatePage|null $left */
+        $left  = null;
+        /** @var PdfTemplatePage|null $right */
+        $right = null;
+
+        foreach ($allPages as $page) {
+            if ($page->PageType === PdfPageType::COVER && !$cover) {
+                $cover = $page;
+            } elseif ($page->PageType === PdfPageType::LEFT && !$left) {
+                $left = $page;
+            } elseif ($page->PageType === PdfPageType::RIGHT && !$right) {
+                $right = $page;
+            }
+        }
+
+        $sequence = [];
+
+        if ($cover) {
+            $sequence[] = $cover;
+        }
+
+        $count = count($this->contentBlocks);
+        for ($i = 0; $i < $count; $i++) {
+            $sequence[] = ($i % 2 === 0) ? ($left ?? $right) : ($right ?? $left);
+        }
+
+        return array_filter($sequence);
+    }
+
+    /**
      * Returns the template page of an inner page: odd pages use LEFT, even pages RIGHT.
      *
      * @param int $number Number of the inner page, starting at 1
@@ -471,6 +512,16 @@ class PdfCreator
      */
     private function innerPage(int $number): PdfTemplatePage
     {
+        $pages = array_filter(
+            $this->buildPageSequence(),
+            static fn(PdfTemplatePage $page): bool => $page->PageType !== PdfPageType::COVER
+        );
+        $page = array_values($pages)[$number - 1] ?? null;
+        if ($page) {
+            return $page;
+        }
+
+        // Flowing content needs more pages than there are blocks
         $left = $this->findPage(PdfPageType::LEFT);
         $right = $this->findPage(PdfPageType::RIGHT);
 
