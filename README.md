@@ -9,7 +9,7 @@ Each template specifies page dimensions (width × height in mm) and a set of
 pages with individual margin, background and font-colour settings.
 
 PDFs are generated server-side via **TCPDF** — no external service required. The fonts
-`helvetica`, `times`, `courier` and `dejavusans` (Unicode) ship with the module.
+`helvetica`, `times`, `courier`, `dejavusans` and `inter` (both Unicode) ship with the module.
 Images from other servers are not loaded unless the website allows the host with the constant
 `K_ALLOWED_HOSTS`.
 Content blocks accept plain text or **HTML** (h1–h6, p, b, i, ul, table, …).
@@ -23,6 +23,7 @@ Content blocks accept plain text or **HTML** (h1–h6, p, b, i, ul, table, …).
 - SVG preview of each page with margin visualisation in the CMS
 - Drag-and-drop page ordering
 - `PdfCreator` service class for generating PDFs programmatically
+- Long texts with lists and tables over as many pages as needed, with optional page numbers
 
 ---
 
@@ -69,6 +70,33 @@ $template = PdfTemplate::get()->find('Ukey', 'MY_TEMPLATE');
 $creator  = PdfCreator::create($template);
 ```
 
+### Long texts
+
+`addContent()` fills exactly one page, longer content is cut off at the bottom. Use
+`addFlowingContent()` for contracts, terms and other texts of any length:
+
+```php
+PdfCreator::create('CONTRACT')
+    ->setTitle('Hosting agreement')   // shown by PDF viewers and next to the page numbers
+    ->setFontFamily('inter')          // default: helvetica
+    ->setPageNumbers(true)            // "Page 1 of 5" in the current locale
+    ->addFlowingContent($contractHtml)
+    ->addFlowingContent($annexHtml)   // every call starts on a new page
+    ->save('/path/to/output.pdf');
+```
+
+- Every page gets the background and the margins of its LEFT or RIGHT page. Choose margins that
+  keep the text clear of the logo and the footer of the letterhead; the page number is placed
+  2 mm below the content area.
+- Headings stay with the text below. Paragraphs, list items and table rows are only split if they
+  are higher than a page. The table header (`<thead>` or a first row of `<th>`) is repeated.
+- Block elements: `h1`–`h6`, `p`, `ul`, `ol` (`start`, letters with `type="a"`), `table`, `hr`,
+  `blockquote`, `div`. Everything inside them is rendered by TCPDF.
+- Column widths come from the first row if all cells have a `width` in percent, otherwise from
+  the length of the texts. `colspan` works, `rowspan` and cell backgrounds do not.
+- `inter` and `dejavusans` are embedded, so the text looks the same on every device. The other
+  fonts are not embedded; PDF viewers replace them with a similar font.
+
 ### License
 
 This module is licensed under the BSD 3-Clause License. See [LICENSE](LICENSE)
@@ -81,6 +109,9 @@ for the full license text.
 | 1 (optional) | COVER — rendered once, no content block consumed |
 | 2, 4, 6, … | LEFT — content blocks 0, 2, 4, … |
 | 3, 5, 7, … | RIGHT — content blocks 1, 3, 5, … |
+
+Flowing content uses LEFT and RIGHT alternately for as many pages as it needs, the next block
+continues with the other side.
 
 ### Template variables
 

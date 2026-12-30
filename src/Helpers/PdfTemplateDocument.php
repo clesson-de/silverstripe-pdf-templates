@@ -19,6 +19,9 @@ class PdfTemplateDocument extends TCPDF
 {
     use BundledPdfFonts;
 
+    /** Font families that ship with this module. */
+    public const FONT_FAMILIES = ['helvetica', 'times', 'courier', 'dejavusans', 'inter'];
+
     /**
      * Prints nothing: TCPDF 7 ignores setPrintHeader(false) on pages created by a break inside writeHTML().
      */

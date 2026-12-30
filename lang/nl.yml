@@ -67,3 +67,5 @@ nl:
     PREVIEW_AFTER_SAVE: 'Het PDF-voorbeeld is beschikbaar nadat u voor het eerst hebt opgeslagen.'
     SORT: 'Sorteervolgorde'
 
+  Clesson\Silverstripe\PdfTemplates\Services\PdfCreator:
+    PAGE_NUMBER: 'Pagina {number} van {total}'

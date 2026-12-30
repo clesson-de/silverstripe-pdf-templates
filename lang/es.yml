@@ -67,3 +67,5 @@ es:
     PREVIEW_AFTER_SAVE: 'La vista previa del PDF estará disponible después de guardar por primera vez.'
     SORT: 'Orden'
 
+  Clesson\Silverstripe\PdfTemplates\Services\PdfCreator:
+    PAGE_NUMBER: 'Página {number} de {total}'

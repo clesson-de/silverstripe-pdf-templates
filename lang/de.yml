@@ -67,3 +67,5 @@ de:
     PREVIEW_AFTER_SAVE: 'PDF-Vorschau verfügbar nach dem ersten Speichern.'
     SORT: 'Sortierreihenfolge'
 
+  Clesson\Silverstripe\PdfTemplates\Services\PdfCreator:
+    PAGE_NUMBER: 'Seite {number} von {total}'

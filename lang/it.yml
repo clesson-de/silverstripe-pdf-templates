@@ -67,3 +67,5 @@ it:
     PREVIEW_AFTER_SAVE: 'L’anteprima PDF è disponibile dopo il primo salvataggio.'
     SORT: 'Ordinamento'
 
+  Clesson\Silverstripe\PdfTemplates\Services\PdfCreator:
+    PAGE_NUMBER: 'Pagina {number} di {total}'

@@ -67,3 +67,5 @@ fr:
     PREVIEW_AFTER_SAVE: 'L’aperçu PDF est disponible après le premier enregistrement.'
     SORT: 'Ordre de tri'
 
+  Clesson\Silverstripe\PdfTemplates\Services\PdfCreator:
+    PAGE_NUMBER: 'Page {number} sur {total}'
