@@ -31,6 +31,7 @@ de:
     DESCRIPTION: 'Beschreibung'
     PAGE_SIZE: 'Seitengröße (mm)'
     PAGES: 'Seiten'
+    PREVIEW: 'Vorschau'
 
   Clesson\Silverstripe\PdfTemplates\Forms\RectSizeField:
     LABEL_WIDTH: 'Breite'

@@ -20,7 +20,8 @@ Content blocks accept plain text or **HTML** (h1–h6, p, b, i, ul, table, …).
 - Each template auto-creates a **LEFT** page (hole-punch margin left) and a **RIGHT** page on first save
 - Optional **COVER** page (added manually, always rendered first)
 - Per-page settings: margins (T/R/B/L in mm), background PDF asset, font colour (RGB)
-- SVG preview of each page with margin visualisation in the CMS
+- Overview with a preview of every template: background, margins and placeholders for the content
+- PDF preview of each page with its margins in the CMS
 - Drag-and-drop page ordering
 - `PdfCreator` service class for generating PDFs programmatically
 - Long texts with lists and tables over as many pages as needed, with optional page numbers
@@ -31,9 +32,11 @@ Content blocks accept plain text or **HTML** (h1–h6, p, b, i, ul, table, …).
 
 ### Requirements
 
-- PHP 8.3 or newer
+- PHP 8.5 or newer
 - SilverStripe 6 (CMS 6.1; framework `^6`)
 - PHP `iconv` extension
+- [silverstripe-gridfield-pro](https://github.com/clesson-de/silverstripe-gridfield-pro) 2.6 or newer (installed by Composer)
+- Optional: PHP extension `imagick` with Ghostscript, shows the background PDF in the overview
 
 ### Installation
 
@@ -129,6 +132,17 @@ The `Ukey` field is auto-generated from the template `Name` on first save:
 - Example: `My Invoice Template` → `MY_INVOICE_TEMPLATE`
 - If the key already exists a numeric suffix is appended: `MY_INVOICE_TEMPLATE_2`
 
+### Preview in the overview
+
+`PdfTemplatePreview::singleton()->render($template)` returns the preview as inline SVG: the cover (if there
+is one) as a single page, LEFT and RIGHT as a double page. It is drawn from the current values, so nothing
+has to be generated or updated.
+
+- Dashed lines mark the margins, grey bars and areas the place for texts and images. They use the font
+  colour of the page. A cover has no placeholders, because `PdfCreator` prints no content on it.
+- The background is the first page of the PDF as a small image. It is created on first use and kept only
+  in the cache, never as a public file. Without `imagick` and Ghostscript the preview has no background.
+
 ### SVG Preview
 
 The `PdfSvgPreviewHelper::generate()` method renders a proportional SVG of any
@@ -152,7 +166,12 @@ margin boundaries with mm labels.
 1. Open the template and switch to the **Pages** tab
 2. Click the edit button next to a page
 3. Adjust margins, font colour or upload a background PDF
-4. The SVG preview updates after saving
+4. The PDF preview updates after saving
+
+### Checking a template at a glance
+
+The first column of **Settings → PDF Templates** shows every template as an open double page. Grey
+placeholders that cover the logo or the footer of the letterhead mean that a margin is too small.
 
 ### Adding a cover page
 

@@ -31,6 +31,7 @@ es:
     DESCRIPTION: 'Descripción'
     PAGE_SIZE: 'Tamaño de página (mm)'
     PAGES: 'Páginas'
+    PREVIEW: 'Vista previa'
 
   Clesson\Silverstripe\PdfTemplates\Forms\RectSizeField:
     LABEL_WIDTH: 'Anchura'

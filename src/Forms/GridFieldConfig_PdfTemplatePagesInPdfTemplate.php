@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Clesson\Silverstripe\PdfTemplates\Forms;
 
+use Clesson\Silverstripe\Forms\GridField\GridFieldRecordDates;
 use Clesson\Silverstripe\PdfTemplates\Constants\PdfPageType;
 use Clesson\Silverstripe\PdfTemplates\Models\PdfTemplatePage;
 use SilverStripe\Forms\GridField\GridFieldAddNewButton;
@@ -42,6 +43,7 @@ class GridFieldConfig_PdfTemplatePagesInPdfTemplate extends GridFieldConfig
         $this->addComponent(GridFieldAddNewButton::create('buttons-before-right'));
         $this->addComponent(GridFieldOrderableRows::create('Sort'));
         $this->addComponent($dataColumns = GridFieldDataColumns::create());
+        $this->addComponent(GridFieldRecordDates::create());
         $this->addComponent(GridFieldEditButton::create());
         $this->addComponent(GridFieldDeleteAction::create());
         $this->addComponent(GridFieldDetailForm::create(null, $showPagination, $showAdd));
@@ -75,18 +77,6 @@ class GridFieldConfig_PdfTemplatePagesInPdfTemplate extends GridFieldConfig
                 'title'    => _t(PdfTemplatePage::class . '.MARGIN_BOTTOM', 'Margin bottom (mm)'),
                 'callback' => function ($record, $column, $grid) {
                     return DBField::create_field('Decimal', $record->MarginBottom);
-                },
-            ],
-            'Created' => [
-                'title'    => _t('Clesson\\Silverstripe\\PdfTemplates\\Common.CREATED', 'Created'),
-                'callback' => function ($record, $column, $grid) {
-                    return DBField::create_field('DBDatetime', $record->Created);
-                },
-            ],
-            'LastEdited' => [
-                'title'    => _t('Clesson\\Silverstripe\\PdfTemplates\\Common.LAST_EDITED', 'Last edited'),
-                'callback' => function ($record, $column, $grid) {
-                    return DBField::create_field('DBDatetime', $record->LastEdited);
                 },
             ],
         ]);

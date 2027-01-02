@@ -3,4 +3,9 @@ Name: pdftemplates-config
 Before:
   - '#pdftemplates-extensions'
 ---
+SilverStripe\Core\Injector\Injector:
+  Psr\SimpleCache\CacheInterface.PdfTemplatesPreview:
+    factory: SilverStripe\Core\Cache\CacheFactory
+    constructor:
+      namespace: 'PdfTemplatesPreview'
 

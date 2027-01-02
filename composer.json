@@ -24,7 +24,8 @@
         "source": "https://github.com/clesson-de/silverstripe-pdf-templates"
     },
     "require": {
-        "php": "^8.3",
+        "php": "^8.5",
+        "clesson-de/silverstripe-gridfield-pro": "^2.6",
         "ext-iconv": "*",
         "silverstripe/framework": "^6",
         "silverstripe/assets": "^3",
@@ -34,12 +35,16 @@
         "tecnickcom/tcpdf": "^7",
         "symbiote/silverstripe-gridfieldextensions": "^4 | ^5",
         "psr/log": "^3",
+        "psr/simple-cache": "^3",
         "symfony/console": "^7"
     },
     "require-dev": {
         "clesson-de/silverstripe-codeguard": "^0.0.3",
         "phpunit/phpunit": "^11",
         "silverstripe/sqlite3": "^4"
+    },
+    "suggest": {
+        "ext-imagick": "Shows the background PDF in the preview of the templates, needs Ghostscript"
     },
     "autoload": {
         "psr-4": {
